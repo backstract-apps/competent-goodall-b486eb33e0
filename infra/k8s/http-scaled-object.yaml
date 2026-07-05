@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: competent-goodall-b486eb33e0-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-fcbaa3-coll-649142dbf26e42d7ab94d9870cecd2d9/ # e.g. /infallible-naveen-... competent-goodall-b486eb33e0/
+  scaleTargetRef:
+    name: competent-goodall-b486eb33e0-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: competent-goodall-b486eb33e0-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
